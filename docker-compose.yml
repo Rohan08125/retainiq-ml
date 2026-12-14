@@ -1,0 +1,33 @@
+x-project: &project
+  build: .
+  volumes:
+    - ./models:/app/models
+    - ./reports:/app/reports
+    - ./data:/app/data
+    - ./mlruns:/app/mlruns
+
+services:
+  train:
+    <<: *project
+    profiles: [tools]
+    command: ["sh", "-c", "python -m src.eda && python -m src.train"]
+  api:
+    <<: *project
+    ports: ["127.0.0.1:${RETAINIQ_API_PORT:-18002}:8000"]
+    environment:
+      RETAINIQ_DRIFT_LIMIT: "${RETAINIQ_DRIFT_LIMIT:-0.10}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/health'))['model_ready']"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  dashboard:
+    <<: *project
+    command: ["python", "-m", "streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    environment:
+      RETAINIQ_API_URL: http://api:8000
+    ports: ["127.0.0.1:${RETAINIQ_DASHBOARD_PORT:-18503}:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+

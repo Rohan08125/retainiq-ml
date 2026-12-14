@@ -1,0 +1,4 @@
+data/raw/telco.csv -text
+*.py text eol=lf
+*.md text
+*.ipynb text eol=lf

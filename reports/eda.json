@@ -1,0 +1,166 @@
+{
+  "raw_dimensions": [
+    7043,
+    21
+  ],
+  "clean_dimensions": [
+    7043,
+    21
+  ],
+  "raw_dtypes": {
+    "customerID": "object",
+    "gender": "object",
+    "SeniorCitizen": "int64",
+    "Partner": "object",
+    "Dependents": "object",
+    "tenure": "int64",
+    "PhoneService": "object",
+    "MultipleLines": "object",
+    "InternetService": "object",
+    "OnlineSecurity": "object",
+    "OnlineBackup": "object",
+    "DeviceProtection": "object",
+    "TechSupport": "object",
+    "StreamingTV": "object",
+    "StreamingMovies": "object",
+    "Contract": "object",
+    "PaperlessBilling": "object",
+    "PaymentMethod": "object",
+    "MonthlyCharges": "float64",
+    "TotalCharges": "object",
+    "Churn": "object"
+  },
+  "clean_dtypes": {
+    "customerID": "object",
+    "gender": "object",
+    "SeniorCitizen": "int64",
+    "Partner": "object",
+    "Dependents": "object",
+    "tenure": "int64",
+    "PhoneService": "object",
+    "MultipleLines": "object",
+    "InternetService": "object",
+    "OnlineSecurity": "object",
+    "OnlineBackup": "object",
+    "DeviceProtection": "object",
+    "TechSupport": "object",
+    "StreamingTV": "object",
+    "StreamingMovies": "object",
+    "Contract": "object",
+    "PaperlessBilling": "object",
+    "PaymentMethod": "object",
+    "MonthlyCharges": "float64",
+    "TotalCharges": "float64",
+    "Churn": "object"
+  },
+  "exact_duplicates": 0,
+  "duplicate_identifiers": 0,
+  "missing": {
+    "customerID": 0,
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "tenure": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 11,
+    "Churn": 0
+  },
+  "churn_counts": {
+    "No": 5174,
+    "Yes": 1869
+  },
+  "churn_rate": 0.2653698707936959,
+  "segments": {
+    "Contract": [
+      {
+        "Contract": "Month-to-month",
+        "size": 3875,
+        "churn_rate": 0.4270967741935484
+      },
+      {
+        "Contract": "One year",
+        "size": 1473,
+        "churn_rate": 0.11269517990495587
+      },
+      {
+        "Contract": "Two year",
+        "size": 1695,
+        "churn_rate": 0.02831858407079646
+      }
+    ],
+    "PaymentMethod": [
+      {
+        "PaymentMethod": "Bank transfer (automatic)",
+        "size": 1544,
+        "churn_rate": 0.16709844559585493
+      },
+      {
+        "PaymentMethod": "Credit card (automatic)",
+        "size": 1522,
+        "churn_rate": 0.15243101182654403
+      },
+      {
+        "PaymentMethod": "Electronic check",
+        "size": 2365,
+        "churn_rate": 0.4528541226215645
+      },
+      {
+        "PaymentMethod": "Mailed check",
+        "size": 1612,
+        "churn_rate": 0.19106699751861042
+      }
+    ],
+    "tenure_group": [
+      {
+        "tenure_group": "0\u201312",
+        "size": 2186,
+        "churn_rate": 0.47438243366880145
+      },
+      {
+        "tenure_group": "13\u201324",
+        "size": 1024,
+        "churn_rate": 0.287109375
+      },
+      {
+        "tenure_group": "25\u201348",
+        "size": 1594,
+        "churn_rate": 0.2038895859473024
+      },
+      {
+        "tenure_group": "49+",
+        "size": 2239,
+        "churn_rate": 0.09513175524787852
+      }
+    ],
+    "InternetService": [
+      {
+        "InternetService": "DSL",
+        "size": 2421,
+        "churn_rate": 0.1895910780669145
+      },
+      {
+        "InternetService": "Fiber optic",
+        "size": 3096,
+        "churn_rate": 0.4189276485788114
+      },
+      {
+        "InternetService": "No",
+        "size": 1526,
+        "churn_rate": 0.07404980340760157
+      }
+    ]
+  }
+}
