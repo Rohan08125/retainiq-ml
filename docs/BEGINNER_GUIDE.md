@@ -52,4 +52,4 @@ Keep the published benchmark intact. Make changes in a copy or use synthetic fix
 4. **Check scoring parity.** Extend the XGBoost persistence test with a nullable field and confirm one-row and batch probabilities agree after reloading the same pipeline.
 5. **Inject missingness.** Adapt [monitoring_demo.py](../src/monitoring_demo.py) to compare a fresh reference-like batch and one with missing total charges. Record the rolling-window flag and missing-rate delta, then explain why sample size and previous traffic matter.
 
-[Code map](CODE_MAP.md) · [50 interview questions](INTERVIEW_GUIDE.md) · [Two-minute pitch](PROJECT_PITCH.md)
+[Code map](CODE_MAP.md) · [Final release report](FINAL_RELEASE_REPORT.md)

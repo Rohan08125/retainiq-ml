@@ -103,11 +103,6 @@ With an existing model and environment, run only the launcher. On Linux with a t
 - The controlled monitoring test injects new observations locally. No production monitoring, intervention deployment or realised outcome was measured.
 - SHAP and plotting dependencies may emit deprecation warnings. A deployment would need independent dependency and operational security verification. The current workspace has no Git history to audit.
 
-## Verified resume bullets
-
-- Benchmarked six classifiers on 7,043 IBM Telco rows using fold-local preprocessing and stratified model selection. XGBoost achieved **0.844 ROC-AUC**, **0.665 AP** and **83.2% recall** on 1,409 held-out customers.
-- Served a versioned XGBoost model through FastAPI and Streamlit, verified **1,000 batch predictions** against direct inference, and validated permutation SHAP, MLflow tracking and controlled missingness and distribution drift.
-
 ## GitHub release checklist
 
 - [x] Use consistent RetainIQ ML naming and portable setup commands.
@@ -119,10 +114,4 @@ With an existing model and environment, run only the launcher. On Linux with a t
 - [ ] Build and run Docker Compose on a Docker-capable host.
 - [ ] Review the first staged commit and publish or tag the GitHub release.
 
-[Beginner guide](BEGINNER_GUIDE.md) · [Code map](CODE_MAP.md) · [50 interview Q&As](INTERVIEW_GUIDE.md) · [Two-minute pitch](PROJECT_PITCH.md) · [Resume bullets](RESUME_BULLETS.md)
-
-
-
-
-
-
+[Beginner guide](BEGINNER_GUIDE.md) · [Code map](CODE_MAP.md)

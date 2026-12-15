@@ -1,8 +1,18 @@
 # RetainIQ ML
 
+[![Tests](https://github.com/Rohan08125/retainiq-ml/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Rohan08125/retainiq-ml/actions/workflows/tests.yml)
+
 **Explainable customer churn prediction and reproducible ML deployment**
 
 RetainIQ ML ranks IBM sample customers by churn probability, assigns outreach tiers, explains individual scores and lets a retention analyst compare segments and campaign scenarios. It covers data validation, model selection, probability evaluation, serving and monitoring with a CPU-only workflow.
+
+![RetainIQ ML dashboard showing churn counts and contract-level churn rates](docs/screenshots/dashboard.png)
+
+## Project highlights
+
+- Benchmarked six classifiers on 7,043 IBM Telco sample customers using fold-local preprocessing and a separate holdout.
+- Served versioned churn probabilities, batch scores, and signed SHAP explanations through FastAPI and Streamlit.
+- Logged reproducible experiments in MLflow and demonstrated missingness and drift monitoring with simulated traffic.
 
 ## Architecture
 
@@ -31,7 +41,11 @@ Dataset split: **4,225 training**, **1,409 validation**, **1,409 test** customer
 
 EDA found **1,869 churners (26.54%)**, **11 blank total charges** and **0 exact duplicates**. Observed churn was 42.7% for month-to-month contracts and 2.8% for two-year contracts, 47.4% at 0–12 months and 9.5% at 49 months or more. Electronic check users had a 45.3% observed churn rate. These comparisons describe the cohort.
 
-| Model | CV AP | Val. AP | ROC-AUC | Accuracy | Precision | Recall | F1 | Brier |
+### Candidate comparison on validation
+
+Training CV AP comes from four folds within the training partition. All remaining columns use the validation partition. Accuracy, precision, recall, and F1 use a cutoff of 0.50.
+
+| Model | Training CV AP | Validation AP | Validation ROC-AUC | Validation accuracy | Validation precision | Validation recall | Validation F1 | Validation Brier |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Dummy | 0.265 | 0.265 | 0.500 | 0.735 | 0.000 | 0.000 | 0.000 | 0.195 |
 | Logistic Regression | 0.667 | 0.647 | 0.837 | 0.803 | 0.664 | 0.524 | 0.586 | 0.138 |
@@ -40,7 +54,11 @@ EDA found **1,869 churners (26.54%)**, **11 blank total charges** and **0 exact 
 | Gradient Boosting | 0.671 | 0.647 | 0.839 | 0.801 | 0.667 | 0.497 | 0.570 | 0.137 |
 | XGBoost | 0.673 | 0.648 | 0.839 | 0.803 | 0.669 | 0.508 | 0.578 | 0.137 |
 
-**Held-out XGBoost** at threshold **0.21** achieved ROC-AUC **0.844**, average precision **0.665** and Brier score **0.136**. Accuracy was 0.713, precision 0.476, recall 0.832 and F1 0.606. Counts were 693 true negatives, 342 false positives, 63 false negatives and 311 true positives. Assumed test cost was $13.74 per customer.
+XGBoost ranked first under the predefined rule of highest validation average precision. It performed comparably to logistic regression, random forest, and gradient boosting. Its validation AP lead over logistic regression was 0.000253, and all three paired bootstrap intervals spanned zero. [Validation comparison](reports/metrics/validation-ap-bootstrap.csv)
+
+### Held-out test results for the selected model
+
+**Held-out XGBoost** at threshold **0.21** achieved ROC-AUC **0.844**, average precision **0.665** and Brier score **0.136**. Accuracy was 0.713, precision 0.476, recall 0.832 and F1 0.606. Counts were 693 true negatives, 342 false positives, 63 false negatives and 311 true positives. The hypothetical test scenario cost was $13.74 per customer.
 
 **Permutation SHAP** ranked Contract, tenure, InternetService, OnlineSecurity and MonthlyCharges highest by mean absolute probability contribution in the validation explanation sample.
 
@@ -50,6 +68,12 @@ EDA found **1,869 churners (26.54%)**, **11 blank total charges** and **0 exact 
 
 ![Signed feature contributions](reports/figures/explanation-summary.png)
 <!-- benchmark-end -->
+
+## Validation threshold trade-off
+
+The cutoff of **0.21** minimized validation scenario cost across the tested thresholds, using $20 per outreach and $100 per missed churner. At 0.21, validation recall was 83.96% and assumed cost was $13.48 per customer. At 0.50, recall was 50.80% and assumed cost was $17.09 per customer. The approximately $3.61 per-customer decrease is a **hypothetical scenario estimate** based on those assumptions. Realised savings and intervention effectiveness require an outcome study.
+
+![Validation precision, recall, and hypothetical cost per customer across decision thresholds](reports/figures/threshold-tradeoff.png)
 
 ## Modeling decisions
 
@@ -158,24 +182,12 @@ print(response.json())
 
 The IBM sample provides no timestamped out-of-time evaluation. A real deployment would require checking feature timing, cohort representativeness, probability calibration and group performance. Correlation and SHAP identify predictive associations. Outreach rules need a controlled experiment to establish lift. The dashboard's displayed risk tiers and scenarios depend on its threshold and assumptions. The monitoring demo uses a per-process window and unlabeled observations. A shared deployment would need durable telemetry, a secure model registry, access controls and labeled outcomes. Docker configuration is included for local reproduction.
 
-## Portfolio materials
+## Technical documentation
 
-[Dashboard screenshot](docs/screenshots/dashboard.png) · [Model performance screenshot](docs/screenshots/model-performance.png) · [Validation threshold chart](reports/figures/threshold-tradeoff.png)
-
-[Architecture](docs/ARCHITECTURE.md) · [Walkthrough and two-minute pitch](docs/PROJECT_WALKTHROUGH.md) · [Interview guide](docs/INTERVIEW_GUIDE.md) · [Resume bullets](docs/RESUME_BULLETS.md) · [Verification record](docs/VERIFICATION.md) · [Final release report](docs/FINAL_RELEASE_REPORT.md)
-
-[Beginner guide](docs/BEGINNER_GUIDE.md) · [Code map](docs/CODE_MAP.md) · [Two-minute pitch](docs/PROJECT_PITCH.md)
+[Architecture](docs/ARCHITECTURE.md) · [Beginner guide](docs/BEGINNER_GUIDE.md) · [Code map](docs/CODE_MAP.md) · [Verification record](docs/VERIFICATION.md) · [Final release report](docs/FINAL_RELEASE_REPORT.md) · [Model performance screenshot](docs/screenshots/model-performance.png)
 
 Project code is MIT-licensed. The [IBM data license](data/raw/LICENSE-IBM.txt) accompanies the public sample.
 
-**GitHub description** — Explainable telco churn prediction with leakage-safe model selection, SHAP, MLflow, FastAPI, Streamlit and drift monitoring.
+## AI-assisted development
 
-**Suggested topics** — `customer-churn`, `machine-learning`, `mlops`, `scikit-learn`, `xgboost`, `shap`, `mlflow`, `fastapi`, `streamlit`, `model-monitoring`, `docker`.
-
-
-
-
-
-
-
-
+OpenAI Codex assisted with implementation, tests, documentation, and repository setup. The benchmark results and screenshots come from executed project runs. The [verification record](docs/VERIFICATION.md) documents the checks and their limitations.

@@ -49,4 +49,8 @@ data/raw/*
 !data/raw/README.md
 *.pyc
 
-
+# Personal interview preparation
+/docs/INTERVIEW_GUIDE.md
+/docs/PROJECT_PITCH.md
+/docs/PROJECT_WALKTHROUGH.md
+/docs/RESUME_BULLETS.md
